@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Kumadori Sushi â Mission Control</title>
+<title>Kumadori Sushi — Mission Control</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f0f1a; color: #e0e0e0; min-height: 100vh; }
@@ -17,6 +17,7 @@
 
   .container { max-width: 1200px; margin: 0 auto; padding: 24px 40px; }
 
+  /* Timeline bar */
   .timeline-bar { display: flex; gap: 4px; margin-bottom: 32px; }
   .timeline-bar .week-block { flex: 1; padding: 12px; border-radius: 8px; text-align: center; cursor: pointer; transition: all 0.2s; position: relative; }
   .week-block.completed { background: #1b4332; border: 1px solid #2d6a4f; }
@@ -29,6 +30,7 @@
   .week-block .wk-title { font-size: 10px; color: #888; margin-top: 4px; }
   .week-block.current::after { content: 'NOW'; position: absolute; top: -10px; right: 8px; background: #e94560; color: white; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
 
+  /* Stats row */
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px; }
   .stat-card { background: #1a1a2e; border: 1px solid #2a2a4a; border-radius: 12px; padding: 20px; }
   .stat-card .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #666; margin-bottom: 8px; }
@@ -39,6 +41,7 @@
   .stat-value.yellow { color: #ffd166; }
   .stat-value.blue { color: #6c9bff; }
 
+  /* Two column layout */
   .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
 
   .panel { background: #1a1a2e; border: 1px solid #2a2a4a; border-radius: 12px; overflow: hidden; }
@@ -51,11 +54,12 @@
 
   .panel-body { padding: 16px 20px; }
 
+  /* Task items */
   .task { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
   .task:last-child { border-bottom: none; }
   .task .check { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #444; display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; transition: all 0.2s; margin-top: 1px; }
   .task .check.done { background: #4ecdc4; border-color: #4ecdc4; }
-  .task .check.done::after { content: 'â'; color: #0f0f1a; font-size: 12px; font-weight: 700; }
+  .task .check.done::after { content: '✓'; color: #0f0f1a; font-size: 12px; font-weight: 700; }
   .task .check.pending { border-color: #e94560; }
   .task .check.waiting { border-color: #ffd166; }
   .task .task-text { font-size: 13px; line-height: 1.5; }
@@ -64,6 +68,7 @@
   .tag-owner { background: rgba(255,209,102,0.15); color: #ffd166; }
   .tag-consultant { background: rgba(108,155,255,0.15); color: #6c9bff; }
 
+  /* Prospect summary */
   .prospect-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 13px; }
   .prospect-row:last-child { border-bottom: none; }
   .prospect-row .type { color: #aaa; }
@@ -72,8 +77,12 @@
   .status-ready { background: rgba(78,205,196,0.15); color: #4ecdc4; }
   .status-pending { background: rgba(255,209,102,0.15); color: #ffd166; }
 
+  /* Full width panel */
   .full-panel { margin-bottom: 32px; }
+
+  /* Editable - click to toggle */
   .task .check:hover { transform: scale(1.15); }
+
   .footer { text-align: center; padding: 20px; font-size: 11px; color: #444; }
 
   @media (max-width: 768px) {
@@ -90,7 +99,7 @@
 
 <div class="header">
   <div>
-    <h1><span>Kumadori Sushi</span> â Mission Control</h1>
+    <h1><span>Kumadori Sushi</span> — Mission Control</h1>
     <div class="date" id="currentDate"></div>
   </div>
   <div class="overall">
@@ -100,7 +109,11 @@
 </div>
 
 <div class="container">
+
+  <!-- Timeline -->
   <div class="timeline-bar" id="timelineBar"></div>
+
+  <!-- Stats -->
   <div class="stats">
     <div class="stat-card">
       <div class="stat-label">Consultant Tasks</div>
@@ -124,6 +137,7 @@
     </div>
   </div>
 
+  <!-- Two columns: This Week / Owner Actions -->
   <div class="columns">
     <div class="panel">
       <div class="panel-header">
@@ -132,6 +146,7 @@
       </div>
       <div class="panel-body" id="thisWeekTasks"></div>
     </div>
+
     <div class="panel">
       <div class="panel-header">
         <h2>Waiting on Owners</h2>
@@ -141,6 +156,7 @@
     </div>
   </div>
 
+  <!-- Prospect breakdown -->
   <div class="panel full-panel">
     <div class="panel-header">
       <h2>Corporate Prospect Database</h2>
@@ -149,6 +165,7 @@
     <div class="panel-body" id="prospectBreakdown"></div>
   </div>
 
+  <!-- Full task list by week -->
   <div class="panel full-panel">
     <div class="panel-header">
       <h2>Full 6-Week Breakdown</h2>
@@ -156,11 +173,294 @@
     </div>
     <div class="panel-body" id="fullBreakdown"></div>
   </div>
+
 </div>
 
-<div class="footer">Kumadori Sushi Mission Control â Click checkboxes to track progress (saves to your browser)</div>
+<div class="footer">Kumadori Sushi Mission Control — Click checkboxes to track progress (saves to your browser)</div>
 
 <script>
 const STORAGE_KEY = 'kumadori_mission_control';
-const weeks = [{num:1,title:'Foundation & Quick Wins',dates:'Mar 24-28',start:'2026-03-24',end:'2026-03-28',consultant:['Finalize Instagram content strategy & plan first 2 weeks of posts','Draft catering menu with suggestions','Pull branding assets from website (if not provided)','Set up content calendar template'],owner:['Provide branding assets (logo, colors, fonts)','Review & approve catering menu draft']},{num:2,title:'Social, Catering Strategy & Prospecting',dates:'Mar 30 - Apr 3',start:'2026-03-30',end:'2026-04-03',consultant:['Begin posting on Instagram (3-4x/week)','Deliver catering platform comparison with recommendations','Create catering marketing materials','Set up LinkedIn page for B2B outreach','Begin building corporate prospect database'],owner:['Review catering platform comparison and decide which to register on','Register on selected catering platforms','Assign consultant as user on each platform','Approve first batch of Instagram content']},{num:3,title:'Lunch Program & Outreach Begins',dates:'Apr 6-10',start:'2026-04-06',end:'2026-04-10',consultant:['Design lunch program flyers & online materials','Continue expanding corporate prospect database','Optimize Google Business Profile','Continue Instagram content rhythm'],owner:['Print and begin distributing flyers','Collaborate on lunch program menu']},{num:4,title:'Corporate Outreach & Catering Live',dates:'Apr 13-17',start:'2026-04-13',end:'2026-04-17',consultant:['Launch corporate lunch outreach (emails, calls, DMs)','Post catering menu on all registered platforms','Begin building event planner/caterer database (Glendale area)','Send first weekly progress report'],owner:['Fulfill incoming catering orders','Finalize lunch program menu','Review first progress report']},{num:5,title:'Event Network & In-Store Planning',dates:'Apr 20-24',start:'2026-04-20',end:'2026-04-24',consultant:['Continue corporate outreach & follow-ups','Begin outreach to event planners & wedding coordinators','Develop Date Night sushi class concept & pricing proposal','Research take-home kit costs','Create promotional materials for Date Night event','Set up reservation/ticketing system'],owner:['Review Date Night pricing proposal','Source take-home kit supplies','Provide quotes for kit costs','Confirm first Date Night event date','Prepare menu & sake selection','Approve promotional materials']},{num:6,title:'First Event & Optimization',dates:'Apr 27 - May 1',start:'2026-04-27',end:'2026-05-01',consultant:['Promote Date Night event on Instagram & outreach channels','Host first Date Night sushi class','Analyze Instagram performance & adjust strategy','Follow up on corporate lunch leads â convert to recurring','Expand event planner database','Send comprehensive progress report with metrics'],owner:['Support first event (food, sake, space, kits)','Review comprehensive progress report','Provide feedback on priorities going forward']}];
-const prospects = [{type:'Law Firm',count:11},{type:'Medical Clinic',count:9},{type:'CPA / Accounting',count:4},{type:'Dental Office',count:3},{type:'Real Estate Office',count:3},{type:'Entertainment / Studio',count:3},{type:'Insurance Agency'ÛÝ[KÝ\NÑ[[ÚX[Ù\XÙ\ÉËÛÝ[KÝ\NÔÝY[ÈYÙ[ÞIÆ6÷VçC£'ÒÇ·GS¢t÷7FÂôÖVF6ÂrÆ6÷VçC£ÒÇ·GS¢tç7W&æ6Rò&6²Öv×BrÆ6÷VçC£ÒÇ·GS¢uFV6ò62rÆ6÷VçC£ÕÓ°¦ÆWB7FFRÒ·Ó°¦gVæ7FöâÆöE7FFR·G'¶6öç7B3ÖÆö6Å7F÷&vRævWDFVÒ5Dõ$tUô´U·7FFS×3ô¥4ôâç'6R2§·×Ö6F6R·7FFS×·××Ð¦gVæ7Föâ6fU7FFR¶Æö6Å7F÷&vRç6WDFVÒ5Dõ$tUô´UÄ¥4ôâç7G&ævg7FFRÐ¦gVæ7FöâF6´¶WrÇ"Æ·&WGW&ârG·wÕòG·'ÕòG¶ÖÐ¦gVæ7Föâ46V6¶VB²·&WGW&â7FFU¶µ×Ð¦gVæ7FöâFövvÆR²·7FFU¶µÓÒ7FFU¶µÓ·6fU7FFR·&VæFW"Ð¦gVæ7FöâvWD7W'&VçEvVV²¶6öç7BãÖæWrFFR¶f÷"6öç7BröbvVV·2¶6öç7B3ÖæWrFFRrç7F'B²uC££r¶6öç7BSÖæWrFFRræVæB²uC#3£S£Sr¶bãã×2bfãÃÖR&WGW&âræçV×Ö6öç7BcÖæWrFFRvVV·5³Òç7F'B²uC££r¶bæWrFFRÆb&WGW&â·&WGW&âgÐ¦gVæ7Föâ&VæFW"¶6öç7B7sÖvWD7W'&VçEvVV²¶Fö7VÖVçBævWDVÆVÖVçD'Bv7W'&VçDFFRrçFWD6öçFVçCÖæWrFFRçFôÆö6ÆTFFU7G&ærvVâÕU2rÇ·vVV¶F¢vÆöærrÇV#¢vçVÖW&2rÆÖöçF¢vÆöærrÆF¢vçVÖW&2wÒ¶6öç7B&#ÖFö7VÖVçBævWDVÆVÖVçD'BwFÖVÆæT&"r¶&"æææW$DÔÃÒrs¶f÷"6öç7BröbvVV·2¶6öç7B3×ræçVÓÆ7sòv6ö×ÆWFVBs§ræçVÓÓÓÖ7sòv7W'&VçBs¢wW6öÖærs¶&"æææW$DÔÂ³ÖÆFb6Æ73Ò'vVV²Ö&Æö6²G¶7Ò#ãÆFb6Æ73Ò'v²ÖçVÒ#åvVV²G·ræçV×ÓÂöFcãÆFb6Æ73Ò'v²×FFÆR#âG·ræFFW7ÓÂöFcãÂöFcæÖÆWBD3ÓÆD3ÓÇDóÓÆDóÓÆ&ÃÓ¶f÷"6öç7BröbvVV·2·ræ6öç7VÇFçBæf÷$V6òÆÓç·D2²³¶b46V6¶VBF6´¶WrræçVÒÂv2rÆD2²·Ò·ræ÷væW"æf÷$V6òÆÓç·Dò²³¶b46V6¶VBF6´¶WræçVÒÂvòrÆDò²³¶VÇ6RbræçVÓÃÖ7r&Â²·ÒÖ6öç7BD×D2·DòÆDÖD2¶DòÇ7C×DãôÖFç&÷VæBD÷D££¶Fö7VÖVçBævWDVÆVÖVçD'Bv÷fW&ÆÅ7BrçFWD6öçFVçC×7B²rRs¶Fö7VÖVçBævWDVÆVÖVçD'Bv6öç7VÇFçDFöæRrçFWD6öçFVçCÖG¶D7ÒòG·D7Ö¶Fö7VÖVçBævWDVÆVÖVçD'Bv÷væW$FöæRrçFWD6öçFVçCÖG¶D÷ÒòG·D÷Ö¶Fö7VÖVçBævWDVÆVÖVçD'Bv&Æö6¶W$6÷VçBrçFWD6öçFVçCÖ&Ã¶Fö7VÖVçBævWDVÆVÖVçD'BvgVÆÄ&FvRrçFWD6öçFVçCÖG¶DÒòG·DÒFöæV¶6öç7Bs×vVV·2æfæBsÓçræçVÓÓÓÖ7r¶Fö7VÖVçBævWDVÆVÖVçD'BwF5vVV´&FvRrçFWD6öçFVçCÖvVV²G¶7wÖ¶6öç7BGtVÃÖFö7VÖVçBævWDVÆVÖVçD'BwF5vVVµF6·2r·GtVÂæææW$DÔÃÒrs¶br·ræ6öç7VÇFçBæf÷$V6BÆÓç¶6öç7B³×F6´¶WræçVÒÂv2rÆ·GtVÂæææW$DÔÂ³×F6´DÔÂ²ÇBÆ46V6¶VB²Âv6öç7VÇFçBrÒ·ræ÷væW"æf÷$V6BÆÓç¶6öç7B³×F6´¶WræçVÒÂvòrÆ·GtVÂæææW$DÔÂ³×F6´DÔÂ²ÇBÆ46V6¶VB²Âv÷væW"rÒÖ6öç7BôVÃÖFö7VÖVçBævWDVÆVÖVçD'Bv÷væW%F6·2r¶ôVÂæææW$DÔÃÒrs¶ÆWBõÓ¶f÷"6öç7BröbvVV·2¶bræçVÓæ7r6öçFçVS·ræ÷væW"æf÷$V6BÆÓç¶6öç7B³×F6´¶WræçVÒÂvòrÆ¶b46V6¶VB²¶ôVÂæææW$DÔÂ³×F6´DÔÂ²Æµv²G·ræçV×ÕÒG·GÖÆfÇ6RÂv÷væW"r¶õ²·×ÒÖbõÓÓÓôVÂæææW$DÔÃÒsÆFb7GÆSÒ&6öÆ÷#¢3FV6F3C¶föçB×6¦S£7·FFæs£'#äÆÂ6VvBWÂöFcâs¶Fö7VÖVçBævWDVÆVÖVçD'Bv÷væW$&FvRrçFWD6öçFVçCÖG¶õÒFV×6¶6öç7BVÃÖFö7VÖVçBævWDVÆVÖVçD'Bw&÷7V7D'&V¶F÷vâr·VÂæææW$DÔÃÒrs¶f÷"6öç7Böb&÷7V7G2VÂæææW$DÔÂ³ÖÆFb6Æ73Ò'&÷7V7B×&÷r#ãÇ7â6Æ73Ò'GR#âG·çGWÓÂ÷7ããÇ7â6Æ73Ò&6÷VçB#âG·æ6÷VçGÓÂ÷7ããÂöFcæ¶6öç7BdVÃÖFö7VÖVçBævWDVÆVÖVçD'BvgVÆÄ'&V¶F÷vâr¶dVÂæææW$DÔÃÒrs¶f÷"6öç7BröbvVV·2¶6öç7B6öã×ræçVÓÆ7sò~)É2s§ræçVÓÓÓÖ7sò~(i"s¢~)x²s¶dVÂæææW$DÔÂ³ÖÆFb7GÆSÒ'FFæs£'¶&÷&FW"Ö&÷GFöÓ£6öÆB&v&#SRÃ#SRÃ#SRÃãR#ãÆFb7GÆSÒ&föçB×6¦S£G¶föçB×vVvC£c¶Ö&vâÖ&÷GFöÓ£¶6öÆ÷#¢G·ræçVÓÓÓÖ7sòr6SCScs§ræçVÓÆ7sòr3FV6F3Bs¢r3SSRwÒ#âG¶6öçÒvVV²G·ræçV×Ò(	BG·rçFFÆWÒÇ7â7GÆSÒ&föçB×vVvC£C¶föçB×6¦S£'¶6öÆ÷#¢3ccb#âG·ræFFW7ÒÂ÷7ããÂöFcæ·ræ6öç7VÇFçBæf÷$V6BÆÓç¶6öç7B³×F6´¶WræçVÒÂv2rÆ¶dVÂæææW$DÔÂ³×F6´DÔÂ²ÇBÆ46V6¶VB²Âv6öç7VÇFçBrÒ·ræ÷væW"æf÷$V6BÆÓç¶6öç7B³×F6´¶WræçVÒÂvòrÆ¶dVÂæææW$DÔÂ³×F6´DÔÂ²ÇBÆ46V6¶VB²Âv÷væW"rÒ¶dVÂæææW$DÔÂ³ÒsÂöFcâwÖFö7VÖVçBçVW'6VÆV7F÷$ÆÂræ6V6µ¶FFÖ¶WÒræf÷$V6VÃÓç¶VÂæöæ6Æ6³ÒÓçFövvÆRVÂæFF6WBæ¶WÒÐ¦gVæ7FöâF6´DÔÂ¶WÇFWBÆFöæRÇ&öÆR¶6öç7B63ÖFöæSòvFöæRs¢&öÆSÓÓÒv÷væW"sòwvFærs¢wVæFærr¶6öç7BF3ÖFöæSòvFöæR×FWBs¢rs¶6öç7BFs×&öÆSÓÓÒv÷væW"sòsÇ7â6Æ73Ò'F6²×FrFrÖ÷væW"#äõtäU#Â÷7ãâs¢sÇ7â6Æ73Ò'F6²×FrFrÖ6öç7VÇFçB#ä4ôå5TÅDåCÂ÷7ãâs·&WGW&âÆFb6Æ73Ò'F6²#ãÆFb6Æ73Ò&6V6²G¶67Ò"FFÖ¶WÒ"G¶¶WÒ#ãÂöFcãÆFb6Æ73Ò'F6²×FWBG·F7Ò#âG·FWGÒG·FwÓÂöFcãÂöFcæÐ¦ÆöE7FFR·&VæFW"°£Â÷67&Cà£Âö&öGà£ÂöFÖÃ
+
+const weeks = [
+  {
+    num: 1, title: 'Foundation & Quick Wins', dates: 'Mar 24-28',
+    start: '2026-03-24', end: '2026-03-28',
+    consultant: [
+      'Finalize Instagram content strategy & plan first 2 weeks of posts',
+      'Draft catering menu with suggestions',
+      'Pull branding assets from website (if not provided)',
+      'Set up content calendar template'
+    ],
+    owner: [
+      'Provide branding assets (logo, colors, fonts)',
+      'Review & approve catering menu draft'
+    ]
+  },
+  {
+    num: 2, title: 'Social, Catering Strategy & Prospecting', dates: 'Mar 30 - Apr 3',
+    start: '2026-03-30', end: '2026-04-03',
+    consultant: [
+      'Begin posting on Instagram (3-4x/week)',
+      'Deliver catering platform comparison with recommendations',
+      'Create catering marketing materials',
+      'Set up LinkedIn page for B2B outreach',
+      'Begin building corporate prospect database'
+    ],
+    owner: [
+      'Review catering platform comparison and decide which to register on',
+      'Register on selected catering platforms',
+      'Assign consultant as user on each platform',
+      'Approve first batch of Instagram content'
+    ]
+  },
+  {
+    num: 3, title: 'Lunch Program & Outreach Begins', dates: 'Apr 6-10',
+    start: '2026-04-06', end: '2026-04-10',
+    consultant: [
+      'Design lunch program flyers & online materials',
+      'Continue expanding corporate prospect database',
+      'Optimize Google Business Profile',
+      'Continue Instagram content rhythm'
+    ],
+    owner: [
+      'Print and begin distributing flyers',
+      'Collaborate on lunch program menu'
+    ]
+  },
+  {
+    num: 4, title: 'Corporate Outreach & Catering Live', dates: 'Apr 13-17',
+    start: '2026-04-13', end: '2026-04-17',
+    consultant: [
+      'Launch corporate lunch outreach (emails, calls, DMs)',
+      'Post catering menu on all registered platforms',
+      'Begin building event planner/caterer database (Glendale area)',
+      'Send first weekly progress report'
+    ],
+    owner: [
+      'Fulfill incoming catering orders',
+      'Finalize lunch program menu',
+      'Review first progress report'
+    ]
+  },
+  {
+    num: 5, title: 'Event Network & In-Store Planning', dates: 'Apr 20-24',
+    start: '2026-04-20', end: '2026-04-24',
+    consultant: [
+      'Continue corporate outreach & follow-ups',
+      'Begin outreach to event planners & wedding coordinators',
+      'Develop Date Night sushi class concept & pricing proposal',
+      'Research take-home kit costs',
+      'Create promotional materials for Date Night event',
+      'Set up reservation/ticketing system'
+    ],
+    owner: [
+      'Review Date Night pricing proposal',
+      'Source take-home kit supplies',
+      'Provide quotes for kit costs',
+      'Confirm first Date Night event date',
+      'Prepare menu & sake selection',
+      'Approve promotional materials'
+    ]
+  },
+  {
+    num: 6, title: 'First Event & Optimization', dates: 'Apr 27 - May 1',
+    start: '2026-04-27', end: '2026-05-01',
+    consultant: [
+      'Promote Date Night event on Instagram & outreach channels',
+      'Host first Date Night sushi class',
+      'Analyze Instagram performance & adjust strategy',
+      'Follow up on corporate lunch leads — convert to recurring',
+      'Expand event planner database',
+      'Send comprehensive progress report with metrics'
+    ],
+    owner: [
+      'Support first event (food, sake, space, kits)',
+      'Review comprehensive progress report',
+      'Provide feedback on priorities going forward'
+    ]
+  }
+];
+
+const prospects = [
+  { type: 'Law Firm', count: 11 },
+  { type: 'Medical Clinic', count: 9 },
+  { type: 'CPA / Accounting', count: 4 },
+  { type: 'Dental Office', count: 3 },
+  { type: 'Real Estate Office', count: 3 },
+  { type: 'Entertainment / Studio', count: 3 },
+  { type: 'Insurance Agency', count: 2 },
+  { type: 'Financial Services', count: 2 },
+  { type: 'Staffing Agency', count: 2 },
+  { type: 'Hospital/Medical', count: 1 },
+  { type: 'Insurance / Risk Mgmt', count: 1 },
+  { type: 'Tech / SaaS', count: 1 }
+];
+
+// State
+let state = {};
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    state = saved ? JSON.parse(saved) : {};
+  } catch(e) { state = {}; }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function taskKey(weekNum, role, idx) {
+  return `w${weekNum}_${role}_${idx}`;
+}
+
+function isChecked(key) {
+  return !!state[key];
+}
+
+function toggle(key) {
+  state[key] = !state[key];
+  saveState();
+  render();
+}
+
+function getCurrentWeek() {
+  const now = new Date();
+  for (const w of weeks) {
+    const start = new Date(w.start + 'T00:00:00');
+    const end = new Date(w.end + 'T23:59:59');
+    if (now >= start && now <= end) return w.num;
+  }
+  // Before week 1
+  const firstStart = new Date(weeks[0].start + 'T00:00:00');
+  if (new Date() < firstStart) return 1;
+  // After all weeks
+  return 6;
+}
+
+function render() {
+  const currentWeek = getCurrentWeek();
+
+  // Date
+  document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+  // Timeline bar
+  const bar = document.getElementById('timelineBar');
+  bar.innerHTML = '';
+  for (const w of weeks) {
+    const cls = w.num < currentWeek ? 'completed' : w.num === currentWeek ? 'current' : 'upcoming';
+    bar.innerHTML += `<div class="week-block ${cls}"><div class="wk-num">Week ${w.num}</div><div class="wk-title">${w.dates}</div></div>`;
+  }
+
+  // Count tasks
+  let totalConsultant = 0, doneConsultant = 0;
+  let totalOwner = 0, doneOwner = 0;
+  let blockers = 0;
+
+  for (const w of weeks) {
+    w.consultant.forEach((_, i) => {
+      totalConsultant++;
+      if (isChecked(taskKey(w.num, 'c', i))) doneConsultant++;
+    });
+    w.owner.forEach((_, i) => {
+      totalOwner++;
+      if (isChecked(taskKey(w.num, 'o', i))) doneOwner++;
+      else if (w.num <= currentWeek) blockers++;
+    });
+  }
+
+  const totalAll = totalConsultant + totalOwner;
+  const doneAll = doneConsultant + doneOwner;
+  const pct = totalAll > 0 ? Math.round((doneAll / totalAll) * 100) : 0;
+
+  document.getElementById('overallPct').textContent = pct + '%';
+  document.getElementById('consultantDone').textContent = `${doneConsultant}/${totalConsultant}`;
+  document.getElementById('ownerDone').textContent = `${doneOwner}/${totalOwner}`;
+  document.getElementById('blockerCount').textContent = blockers;
+  document.getElementById('fullBadge').textContent = `${doneAll}/${totalAll} done`;
+
+  // This week's tasks
+  const cw = weeks.find(w => w.num === currentWeek);
+  document.getElementById('thisWeekBadge').textContent = `Week ${currentWeek}`;
+  const twEl = document.getElementById('thisWeekTasks');
+  twEl.innerHTML = '';
+  if (cw) {
+    cw.consultant.forEach((t, i) => {
+      const key = taskKey(cw.num, 'c', i);
+      const done = isChecked(key);
+      twEl.innerHTML += taskHTML(key, t, done, 'consultant');
+    });
+    cw.owner.forEach((t, i) => {
+      const key = taskKey(cw.num, 'o', i);
+      const done = isChecked(key);
+      twEl.innerHTML += taskHTML(key, t, done, 'owner');
+    });
+  }
+
+  // Owner tasks (pending only, across all weeks up to current)
+  const ownerEl = document.getElementById('ownerTasks');
+  ownerEl.innerHTML = '';
+  let ownerPending = 0;
+  for (const w of weeks) {
+    if (w.num > currentWeek) continue;
+    w.owner.forEach((t, i) => {
+      const key = taskKey(w.num, 'o', i);
+      if (!isChecked(key)) {
+        ownerEl.innerHTML += taskHTML(key, `[Wk ${w.num}] ${t}`, false, 'owner');
+        ownerPending++;
+      }
+    });
+  }
+  if (ownerPending === 0) {
+    ownerEl.innerHTML = '<div style="color:#4ecdc4;font-size:13px;padding:12px 0">All caught up!</div>';
+  }
+  document.getElementById('ownerBadge').textContent = `${ownerPending} items`;
+
+  // Prospect breakdown
+  const prospEl = document.getElementById('prospectBreakdown');
+  prospEl.innerHTML = '';
+  for (const p of prospects) {
+    prospEl.innerHTML += `<div class="prospect-row"><span class="type">${p.type}</span><span class="count">${p.count}</span></div>`;
+  }
+
+  // Full breakdown
+  const fullEl = document.getElementById('fullBreakdown');
+  fullEl.innerHTML = '';
+  for (const w of weeks) {
+    const cls = w.num < currentWeek ? 'completed' : w.num === currentWeek ? 'current' : 'upcoming';
+    const icon = w.num < currentWeek ? '✓' : w.num === currentWeek ? '→' : '○';
+    fullEl.innerHTML += `<div style="padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="font-size:14px;font-weight:600;margin-bottom:8px;color:${w.num===currentWeek?'#e94560':w.num<currentWeek?'#4ecdc4':'#555'}">${icon} Week ${w.num} — ${w.title} <span style="font-weight:400;font-size:12px;color:#666">(${w.dates})</span></div>`;
+
+    w.consultant.forEach((t, i) => {
+      const key = taskKey(w.num, 'c', i);
+      fullEl.innerHTML += taskHTML(key, t, isChecked(key), 'consultant');
+    });
+    w.owner.forEach((t, i) => {
+      const key = taskKey(w.num, 'o', i);
+      fullEl.innerHTML += taskHTML(key, t, isChecked(key), 'owner');
+    });
+
+    fullEl.innerHTML += '</div>';
+  }
+
+  // Attach click handlers
+  document.querySelectorAll('.check[data-key]').forEach(el => {
+    el.onclick = () => toggle(el.dataset.key);
+  });
+}
+
+function taskHTML(key, text, done, role) {
+  const checkClass = done ? 'done' : (role === 'owner' ? 'waiting' : 'pending');
+  const textClass = done ? 'done-text' : '';
+  const tag = role === 'owner'
+    ? '<span class="task-tag tag-owner">OWNER</span>'
+    : '<span class="task-tag tag-consultant">CONSULTANT</span>';
+  return `<div class="task"><div class="check ${checkClass}" data-key="${key}"></div><div class="task-text ${textClass}">${text} ${tag}</div></div>`;
+}
+
+// Init
+loadState();
+render();
+</script>
+</body>
+</html>
